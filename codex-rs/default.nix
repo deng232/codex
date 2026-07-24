@@ -26,20 +26,6 @@ rustPlatform.buildRustPackage (_: {
   cargoLock.lockFile = ./Cargo.lock;
   doCheck = false;
 
-  # This package is built for integration validation; disable release optimization
-  # so rebuilds complete quickly.
-  CARGO_PROFILE_RELEASE_OPT_LEVEL = "0";
-  CARGO_PROFILE_RELEASE_LTO = "false";
-  cargoBuildFlags = [
-    "--package"
-    "codex-cli"
-    "--bin"
-    "codex"
-  ];
-  dontCargoInstall = true;
-  installPhase = ''
-    install -Dm755 "$(find target -type f -path '*/release/codex' -print -quit)" "$out/bin/codex"
-  '';
   src = ./.;
 
   # Patch the workspace Cargo.toml so that cargo embeds the correct version in
