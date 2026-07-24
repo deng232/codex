@@ -39,12 +39,24 @@
             inherit system;
             overlays = [ rust-overlay.overlays.default ];
           };
+          rustyV8Archive = {
+            "x86_64-linux" = pkgs.fetchurl {
+              url = "https://github.com/denoland/rusty_v8/releases/download/v149.2.0/librusty_v8_release_x86_64-unknown-linux-gnu.a.gz";
+              hash = "sha256-iu2YY323533Iv7i7R1nsW95HLQv3lD9Y4OYqNQlFxVk=";
+            };
+            "aarch64-linux" = pkgs.fetchurl {
+              url = "https://github.com/denoland/rusty_v8/releases/download/v149.2.0/librusty_v8_release_aarch64-unknown-linux-gnu.a.gz";
+              hash = "sha256-+XdRJ8pk3MSjZi0BpSGizvuluY+DOUOog9hHc7Kv88U=";
+            };
+          }.${system};
+
           codex-rs = pkgs.callPackage ./codex-rs {
             inherit version;
             rustPlatform = pkgs.makeRustPlatform {
               cargo = pkgs.rust-bin.stable.latest.minimal;
               rustc = pkgs.rust-bin.stable.latest.minimal;
             };
+            inherit rustyV8Archive;
           };
         in
         {
